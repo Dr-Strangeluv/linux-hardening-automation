@@ -1,0 +1,77 @@
+{
+  "timestamp": "2024-12-30T14:30:45.123456",
+  "hostname": "ubuntu-server-01",
+  "checks": [
+    {
+      "id": "5.2",
+      "title": "SSH Server Configuration",
+      "status": "FAIL",
+      "details": [
+        "PermitRootLogin not set correctly (expected: no)",
+        "PasswordAuthentication not set correctly (expected: no)",
+        "X11Forwarding not set correctly (expected: no)",
+        "MaxAuthTries not set correctly (expected: 4)"
+      ],
+      "remediation": [
+        "PermitRootLogin no",
+        "PasswordAuthentication no",
+        "X11Forwarding no",
+        "MaxAuthTries 4"
+      ]
+    },
+    {
+      "id": "6.1",
+      "title": "System File Permissions",
+      "status": "FAIL",
+      "details": [
+        "/etc/shadow: 0644 (expected: 0640)",
+        "/etc/gshadow: 0644 (expected: 0640)",
+        "/etc/ssh/sshd_config: 0644 (expected: 0600)"
+      ],
+      "remediation": [
+        "chmod 0640 /etc/shadow",
+        "chmod 0640 /etc/gshadow",
+        "chmod 0600 /etc/ssh/sshd_config"
+      ]
+    },
+    {
+      "id": "5.3",
+      "title": "Password Policy",
+      "status": "PASS",
+      "details": [],
+      "remediation": []
+    },
+    {
+      "id": "2.x",
+      "title": "Service Configuration",
+      "status": "WARN",
+      "details": [
+        "Unnecessary service cups is enabled",
+        "Unnecessary service avahi-daemon is enabled"
+      ],
+      "remediation": [
+        "systemctl disable cups",
+        "systemctl disable avahi-daemon"
+      ]
+    },
+    {
+      "id": "3.5",
+      "title": "Firewall Configuration",
+      "status": "FAIL",
+      "details": [
+        "UFW is not active"
+      ],
+      "remediation": [
+        "ufw enable"
+      ]
+    }
+  ],
+  "changes_applied": [],
+  "failures": [],
+  "summary": {
+    "total": 5,
+    "passed": 1,
+    "failed": 3,
+    "warnings": 1
+  }
+}

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Compliance Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+        }
+        h2::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: #3498db;
+            margin-right: 12px;
+        }
+        .timestamp {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .stat-box {
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        .stat-box h3 {
+            margin: 0 0 10px 0;
+            font-size: 48px;
+            font-weight: bold;
+        }
+        .stat-box p {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        .pass {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+        }
+        .fail {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+        }
+        .warn {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            color: #856404;
+        }
+        .info {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            color: #0c5460;
+        }
+        .check {
+            margin: 25px 0;
+            padding: 20px;
+            border-left: 5px solid #ddd;
+            background: #f8f9fa;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+        .check:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .check.PASS {
+            border-left-color: #28a745;
+            background: linear-gradient(90deg, #d4edda 0%, #f8f9fa 3%);
+        }
+        .check.FAIL {
+            border-left-color: #dc3545;
+            background: linear-gradient(90deg, #f8d7da 0%, #f8f9fa 3%);
+        }
+        .check.WARN {
+            border-left-color: #ffc107;
+            background: linear-gradient(90deg, #fff3cd 0%, #f8f9fa 3%);
+        }
+        .check-title {
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .check-id {
+            color: #6c757d;
+            font-size: 14px;
+            font-weight: normal;
+            background: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            color: white;
+        }
+        .status-badge.PASS {
+            background: #28a745;
+        }
+        .status-badge.FAIL {
+            background: #dc3545;
+        }
+        .status-badge.WARN {
+            background: #ffc107;
+            color: #856404;
+        }
+        .details {
+            margin: 15px 0;
+        }
+        .details strong {
+            color: #495057;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .detail-item {
+            padding: 8px 0;
+            color: #495057;
+            display: flex;
+            align-items: start;
+        }
+        .detail-item::before {
+            content: '⚠';
+            margin-right: 10px;
+            color: #dc3545;
+            font-size: 16px;
+        }
+        .remediation {
+            background: #fff;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border: 1px solid #dee2e6;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        .remediation strong {
+            color: #495057;
+            display: block;
+            margin-bottom: 10px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .remediation code {
+            display: block;
+            padding: 5px 0;
+            color: #e83e8c;
+        }
+        .changes {
+            background: linear-gradient(135deg, #e7f3ff 0%, #f0f8ff 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border: 2px solid #b8daff;
+        }
+        .change-item {
+            padding: 12px;
+            border-bottom: 1px solid #cce5ff;
+            display: flex;
+            align-items: center;
+        }
+        .change-item:last-child {
+            border-bottom: none;
+        }
+        .change-item::before {
+            content: '✓';
+            margin-right: 12px;
+            color: #28a745;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .change-item strong {
+            color: #004085;
+            margin-right: 8px;
+        }
+        .header-info {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Security Compliance Report</h1>
+        
+        <div class="header-info">
+            <p class="timestamp"><strong>Generated:</strong> 2024-12-30T14:30:45.123456</p>
+            <p class="timestamp"><strong>Hostname:</strong> ubuntu-server-01</p>
+            <p class="timestamp"><strong>Benchmark:</strong> CIS Ubuntu Linux 20.04 LTS Level 1</p>
+        </div>
+        
+        <h2>📊 Executive Summary</h2>
+        <div class="summary">
+            <div class="stat-box info">
+                <h3>5</h3>
+                <p>Total Checks</p>
+            </div>
+            <div class="stat-box pass">
+                <h3>1</h3>
+                <p>Passed</p>
+            </div>
+            <div class="stat-box fail">
+                <h3>3</h3>
+                <p>Failed</p>
+            </div>
+            <div class="stat-box warn">
+                <h3>1</h3>
+                <p>Warnings</p>
+            </div>
+        </div>
+        
+        <h2>🔍 Detailed Results</h2>
+        
+        <div class="check FAIL">
+            <div class="check-title">
+                <div>
+                    <span class="check-id">[5.2]</span>
+                    SSH Server Configuration
+                </div>
+                <span class="status-badge FAIL">FAIL</span>
+            </div>
+            <div class="details">
+                <strong>Issues Found:</strong>
+                <div class="detail-item">PermitRootLogin not set correctly (expected: no)</div>
+                <div class="detail-item">PasswordAuthentication not set correctly (expected: no)</div>
+                <div class="detail-item">X11Forwarding not set correctly (expected: no)</div>
+                <div class="detail-item">MaxAuthTries not set correctly (expected: 4)</div>
+            </div>
+            <div class="remediation">
+                <strong>Remediation Commands:</strong>
+                <code>PermitRootLogin no</code>
+                <code>PasswordAuthentication no</code>
+                <code>X11Forwarding no</code>
+                <code>MaxAuthTries 4</code>
+            </div>
+        </div>
+        
+        <div class="check FAIL">
+            <div class="check-title">
+                <div>
+                    <span class="check-id">[6.1]</span>
+                    System File Permissions
+                </div>
+                <span class="status-badge FAIL">FAIL</span>
+            </div>
+            <div class="details">
+                <strong>Issues Found:</strong>
+                <div class="detail-item">/etc/shadow: 0644 (expected: 0640)</div>
+                <div class="detail-item">/etc/gshadow: 0644 (expected: 0640)</div>
+                <div class="detail-item">/etc/ssh/sshd_config: 0644 (expected: 0600)</div>
+            </div>
+            <div class="remediation">
+                <strong>Remediation Commands:</strong>
+                <code>chmod 0640 /etc/shadow</code>
+                <code>chmod 0640 /etc/gshadow</code>
+                <code>chmod 0600 /etc/ssh/sshd_config</code>
+            </div>
+        </div>
+        
+        <div class="check PASS">
+            <div class="check-title">
+                <div>
+                    <span class="check-id">[5.3]</span>
+                    Password Policy
+                </div>
+                <span class="status-badge PASS">PASS</span>
+            </div>
+        </div>
+        
+        <div class="check WARN">
+            <div class="check-title">
+                <div>
+                    <span class="check-id">[2.x]</span>
+                    Service Configuration
+                </div>
+                <span class="status-badge WARN">WARN</span>
+            </div>
+            <div class="details">
+                <strong>Issues Found:</strong>
+                <div class="detail-item">Unnecessary service cups is enabled</div>
+                <div class="detail-item">Unnecessary service avahi-daemon is enabled</div>
+            </div>
+            <div class="remediation">
+                <strong>Remediation Commands:</strong>
+                <code>systemctl disable cups</code>
+                <code>systemctl disable avahi-daemon</code>
+            </div>
+        </div>
+        
+        <div class="check FAIL">
+            <div class="check-title">
+                <div>
+                    <span class="check-id">[3.5]</span>
+                    Firewall Configuration
+                </div>
+                <span class="status-badge FAIL">FAIL</span>
+            </div>
+            <div class="details">
+                <strong>Issues Found:</strong>
+                <div class="detail-item">UFW is not active</div>
+            </div>
+            <div class="remediation">
+                <strong>Remediation Commands:</strong>
+                <code>ufw enable</code>
+            </div>
+        </div>
+        
+        <div style="background: #fff3cd; padding: 20px; border-radius: 8px; margin-top: 30px; border-left: 4px solid #ffc107;">
+            <h3 style="margin-top: 0; color: #856404;">⚠️ Next Steps</h3>
+            <p style="color: #856404; margin: 10px 0;">
+                This system has <strong>3 failed checks</strong> and <strong>1 warning</strong> that require attention.
+            </p>
+            <p style="color: #856404; margin: 10px 0;">
+                To automatically apply fixes, run:
+                <code style="display: block; background: white; padding: 10px; margin: 10px 0; border-radius: 4px;">
+                    sudo python3 hardening_automation.py harden
+                </code>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
